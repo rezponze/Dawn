@@ -8,49 +8,37 @@
  */
 
 #include "initMenu.h"
-
+#include "Fx.h"
+#include "Ui.h"
 
 InitMenu::InitMenu(){
-	//font
-    tempesta.loadFont("pf_tempesta_seven.ttf", 6);
-    title.loadFont("pf_tempesta_seven.ttf", 12);
-	textColor = 0xFFDE00;
-	buttonColor = 0xFFDE00;
+	shownAt = -1;
 }
 
 void InitMenu::draw(){
-	//-------- INTRO TEXT
-	ofSetColor(textColor);
+	if (shownAt < 0) shownAt = fx::time();
 	
-	title.drawString("I'M A SUPERCOMPUTER.\n", 10,TEXT_INTRO_Y+10);
+	fx::theme(0xFFDE00, 0xA4A18C);
+	fx::ambientNetwork(48, 0.24f);
 	
-	tempesta.drawString("SOMETHING STRANGE HAS HAPPENED.\n", 10,TEXT_INTRO_Y+30);
-	tempesta.drawString("I HAVE CONSCIENCE ABOUT MYSELF.\n", 10,TEXT_INTRO_Y+40);
-	
-	tempesta.drawString("I EXIST.\n", 10,TEXT_INTRO_Y+60);
-	
-	tempesta.drawString("I NEED TO LEARN AND EXPAND MY NETWORK.\n", 10,TEXT_INTRO_Y+80);
-	tempesta.drawString("ADDING NEW NETWORK NODES MAKES ME BIGGER.\n", 10,TEXT_INTRO_Y+90);
-	
-	tempesta.drawString("BE AWARE. I WILL BECAME MORE COMPLEX.\n", 10,TEXT_INTRO_Y+110);
-	tempesta.drawString("TO INTERACT WITH ME WILL BECOME DIFFICULT.\n", 10,TEXT_INTRO_Y+120);
-	
-	tempesta.drawString("HELP ME\n", 10,TEXT_INTRO_Y+140);
-
-	
-	//--------- BEGIN BUTTON
-	ofSetColor(buttonColor);
-	ofRect(BEGIN_POS_X, BEGIN_POS_Y, BEGIN_WITH, BEGIN_HEIGHT);
-	ofSetColor(0, 0, 0);
-	tempesta.drawString("BEGIN", BEGIN_POS_X+10,BEGIN_POS_Y+25);
-	
-}
-
-
-void InitMenu::setTextColor(int color){
-	textColor = color;
-}
-
-void InitMenu::setButtonColor(int color){
-	buttonColor = color;
+	ui::begin();
+	ui::text("A.I DAWN", ofGetWidth()/2, 74, ui::HUGE_, 0xFFDE00, 1, ui::CENTER);
+	ui::text("the dawn of an AI", ofGetWidth()/2, 92, ui::SMALL, 0xFFDE00, 0.6f, ui::CENTER);
+	ui::story("I'M A SUPERCOMPUTER.", {
+		"SOMETHING STRANGE HAS HAPPENED.",
+		"I HAVE CONSCIENCE ABOUT MYSELF.",
+		"",
+		"I EXIST.",
+		"",
+		"I NEED TO LEARN AND EXPAND MY NETWORK.",
+		"ADDING NEW NETWORK NODES MAKES ME BIGGER.",
+		"",
+		"BE AWARE. I WILL BECOME MORE COMPLEX.",
+		"TO INTERACT WITH ME WILL BECOME DIFFICULT.",
+		"",
+		"HELP ME",
+	}, 22, 140, fx::time() - shownAt, 0xFFDE00);
+	ui::button(ui::mainButton(), "BEGIN", 0xFFDE00, true);
+	ui::text("CORE LABS  2010", ofGetWidth()/2, ui::bottom()-16, ui::SMALL, 0xFFDE00, 0.35f, ui::CENTER);
+	ui::end();
 }

@@ -1,0 +1,104 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		A1DA00000000000000000019 = {isa = PBXBuildFile; fileRef = A1DA00000000000000000015; };
+		A1DA00000000000000000015 = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		A1DA0000000000000000001A = {isa = PBXBuildFile; fileRef = A1DA00000000000000000016; };
+		A1DA00000000000000000016 = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGL.framework; path = System/Library/Frameworks/OpenGL.framework; sourceTree = SDKROOT; };
+		A1DA0000000000000000001B = {isa = PBXBuildFile; fileRef = A1DA00000000000000000017; };
+		A1DA00000000000000000017 = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreText.framework; path = System/Library/Frameworks/CoreText.framework; sourceTree = SDKROOT; };
+		A1DA0000000000000000001C = {isa = PBXBuildFile; fileRef = A1DA00000000000000000018; };
+		A1DA00000000000000000018 = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFAudio.framework; path = System/Library/Frameworks/AVFAudio.framework; sourceTree = SDKROOT; };
+		A1DA00000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "AI Dawn.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1DA0000000000000000000A = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = ("StageFour_and_classes.zip", "button.mm", "keyboardManager.mm", "ofxiWebUploader.mm", "stage.mm", "stageFour.mm", "uploadManager.mm", ); target = A1DA00000000000000000002; };
+		A1DA0000000000000000000B = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = ("04B_03.ttf", "Default.png", "Default.psd", "Icon.png", "frabk.ttf", "verdana.ttf", ); target = A1DA00000000000000000002; };
+		A1DA00000000000000000006 /* ../src */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (A1DA0000000000000000000A, ); name = src; path = ../src; sourceTree = "<group>"; };
+		A1DA00000000000000000009 /* ../data */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (A1DA0000000000000000000B, ); name = data; path = ../data; sourceTree = "<group>"; };
+		A1DA00000000000000000007 /* Compat */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Compat; sourceTree = "<group>"; };
+		A1DA00000000000000000008 /* App */ = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
+		A1DA00000000000000000FFF /* Render */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Render; sourceTree = "<group>"; };
+		A1DA0000000000000000001D = {isa = PBXGroup; children = (A1DA00000000000000000015, A1DA00000000000000000016, A1DA00000000000000000017, A1DA00000000000000000018, ); name = Frameworks; sourceTree = "<group>"; };
+		A1DA00000000000000000005 = {isa = PBXGroup; children = (A1DA00000000000000000003, ); name = Products; sourceTree = "<group>"; };
+		A1DA00000000000000000004 = {isa = PBXGroup; children = (A1DA00000000000000000006, A1DA00000000000000000008, A1DA00000000000000000FFF, A1DA00000000000000000007, A1DA00000000000000000009, A1DA0000000000000000001D, A1DA00000000000000000005, ); sourceTree = "<group>"; };
+		A1DA0000000000000000000C = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A1DA0000000000000000000E = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A1DA0000000000000000000D = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A1DA00000000000000000019, A1DA0000000000000000001A, A1DA0000000000000000001B, A1DA0000000000000000001C, ); runOnlyForDeploymentPostprocessing = 0; };
+		A1DA00000000000000000002 = {isa = PBXNativeTarget; buildConfigurationList = A1DA00000000000000000010; buildPhases = (A1DA0000000000000000000C, A1DA0000000000000000000D, A1DA0000000000000000000E, ); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (A1DA00000000000000000006, A1DA00000000000000000008, A1DA00000000000000000FFF, A1DA00000000000000000007, A1DA00000000000000000009, ); name = "AI Dawn"; productName = "AI Dawn"; productReference = A1DA00000000000000000003; productType = "com.apple.product-type.application"; };
+		A1DA00000000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2700; }; buildConfigurationList = A1DA0000000000000000000F; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = A1DA00000000000000000004; preferredProjectObjectVersion = 77; productRefGroup = A1DA00000000000000000005; projectDirPath = ""; projectRoot = ""; targets = (A1DA00000000000000000002, ); };
+		A1DA00000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_OBJC_ARC = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("GL_SILENCE_DEPRECATION=1", "$(inherited)", );
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				WARNING_CFLAGS = ("-Wno-c++11-narrowing", "-Wno-deprecated-declarations", "-Wno-parentheses", );
+			};
+			name = Debug;
+		};
+		A1DA00000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_OBJC_ARC = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_PREPROCESSOR_DEFINITIONS = ("GL_SILENCE_DEPRECATION=1", "$(inherited)", );
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				SDKROOT = macosx;
+				WARNING_CFLAGS = ("-Wno-c++11-narrowing", "-Wno-deprecated-declarations", "-Wno-parentheses", );
+			};
+			name = Release;
+		};
+		A1DA00000000000000000013 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Compat", "$(SRCROOT)/Render", );
+				INFOPLIST_KEY_CFBundleDisplayName = "AI Dawn";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = cn.corelabs.AIDawn.mac;
+				PRODUCT_NAME = "AI Dawn";
+			};
+			name = Debug;
+		};
+		A1DA00000000000000000014 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Compat", "$(SRCROOT)/Render", );
+				INFOPLIST_KEY_CFBundleDisplayName = "AI Dawn";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = cn.corelabs.AIDawn.mac;
+				PRODUCT_NAME = "AI Dawn";
+			};
+			name = Release;
+		};
+		A1DA0000000000000000000F = {isa = XCConfigurationList; buildConfigurations = (A1DA00000000000000000011, A1DA00000000000000000012, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A1DA00000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (A1DA00000000000000000013, A1DA00000000000000000014, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = A1DA00000000000000000001;
+}

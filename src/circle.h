@@ -33,8 +33,7 @@ public:
 	Circle(int posX, int posY, int posZ);
 	
 	//methods
-	void draw(); //draw plane
-	void drawLine(Circle *circle);
+		ofxVec3f	centre(); //middle of the node
 	void setCircleColor(int color);
 	void setLineColor(int color);
 	void setPosition(int posX, int posY, int posZ);

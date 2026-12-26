@@ -36,8 +36,7 @@ class Cube {
 		Cube(int posX, int posY, int posZ);
 		
 		//methods
-		void		draw(int tam_plan_init); //draw plane
-		void		drawLine(Cube *cube);
+		ofxVec3f	centre(float size); //middle of the node
 		void		setCubeColor(int color);
 		void		setLineColor(int color);
 		void		setPosition(int posX, int posY, int posZ);

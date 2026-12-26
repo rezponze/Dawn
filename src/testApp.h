@@ -6,10 +6,10 @@
 #include "ofxMultiTouch.h"
 #include "ofxVectorMath.h"
 #include "ofxALSoundPlayer.h"
-#include "ofxXmlSettings.h"
 #include "newlevel.h"
-#include "glu.h"
 #include "constant.h"
+
+enum resetMenuType {RESET, CONTINUE};
 
 #include "plane.h"
 #include "circle.h"
@@ -20,7 +20,6 @@
 #include "sound.h"
 #include "stageManager.h"
 #include "clock.h"
-#include "uploadManager.h"
 
 
 class testApp : public ofSimpleApp, public ofxMultiTouchListener{
@@ -35,17 +34,14 @@ class testApp : public ofSimpleApp, public ofxMultiTouchListener{
 		bool			menuScene;
 		bool			resetPressed;
 		bool			end;
-		bool			printScreen;	
 		bool			introStageFlag;	
 		bool			alertMessage;
 		bool			gameOver;
 		bool			resultStage;
-		bool			loaded;
 	
 		char			alertText[255];
 	
 		Sound			*soundSystem;
-		ofTrueTypeFont 	tempesta;
 	
 		//methods
 		void setup();
@@ -80,7 +76,6 @@ class testApp : public ofSimpleApp, public ofxMultiTouchListener{
 		//vars
 		float			zoomIn;
 		bool			endStage;
-		ofTexture		screen;
 		
 		InitMenu		*menuInicio;
 		ResetMenu		*menuReset;
@@ -90,14 +85,12 @@ class testApp : public ofSimpleApp, public ofxMultiTouchListener{
 		IntroStage		*introStage;
 		Clock			*clockUp;
 		Clock			*clockDown;
-		UploadManager	*uploader;
 	
 		//methods
 		void			initVars();
 		void			checkHitIntroStage();
 		void			checkHitMenuInicio();
 		void			checkCountDownFinish();
-		void			checkPrintScreen();
 		bool			checkChangeStage();
 		void			checkResetPressed();
 		void			resetOption(resetMenuType option);

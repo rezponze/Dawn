@@ -16,7 +16,6 @@
 #include "ofxVectorMath.h"
 #include "ofxALSoundPlayer.h"
 #include "newlevel.h"
-#include "glu.h"
 
 #define MAX_STRING		255
 #define MAX_N_PTS		101

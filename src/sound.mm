@@ -16,8 +16,6 @@ Sound::Sound(ofSimpleApp *parent){
 
 	//setup stream and loads sounds
 		
-    ofSoundStreamSetup(2,0,parent);
-	ofSoundStreamStart();
 	
 	bso1.loadLoopingSound(ofToDataPath("bso_stage1.wav"));
 	bso1.setVolume(0.5f);
@@ -143,4 +141,8 @@ void Sound::setStage(int level){
 			break;
 	}
 
+}
+
+float Sound::level(){
+	return max(max(bso1.level(), bso2.level()), max(bso3.level(), max(bso4.level(), gameOver.level())));
 }

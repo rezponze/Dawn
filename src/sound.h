@@ -23,6 +23,7 @@ class Sound  {
 		Sound(ofSimpleApp *parent);	
 		void set(soundType soundFlag);
 		void setStage(int level);
+		float level(); //loudness of the music, 0..1
 
 		ofxALSoundPlayer  bso1; //sound player
 	    ofxALSoundPlayer  bso2; //sound player

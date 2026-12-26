@@ -13,7 +13,9 @@
 StageManager::StageManager(){
 	stage = 0;
 	counter = 0;
-	stageFour = NULL;
+	stageOne = NULL;
+	stageTwo = NULL;
+	stageThree = NULL;
 	setStage(stage);
 }
 
@@ -30,31 +32,35 @@ void StageManager::draw(){
 			stageThree->draw();			
 			break;
 		case 3://finalStage
-			stageFour->draw();
 			break;
 		default:
 			break;
 	}
 }
 
+void StageManager::freeStages(){
+	if(stageOne){stageOne->close();delete stageOne;stageOne = NULL;}
+	if(stageTwo){stageTwo->close();delete stageTwo;stageTwo = NULL;}
+	if(stageThree){stageThree->close();delete stageThree;stageThree = NULL;}
+}
+
 void StageManager::setStage(int level){
 	stage = level;
 	switch (level) {
 		case 0: //level 0
-			if (stageFour){stageFour->close();free(stageFour);}
+			freeStages();
 			stageOne = new StageOne();
 			break;
 		case 1://level 1
-			if(stageOne){stageOne->close();free(stageOne);}
+			freeStages();
 			stageTwo = new StageTwo();
 			break;
 		case 2://level 2
-			if(stageTwo){stageTwo->close();free(stageTwo);}
+			freeStages();
 			stageThree = new StageThree();
 			break;
 		case 3://finalStage
-			if(stageThree){stageThree->close();free(stageThree);}
-			stageFour = new StageFour();
+			freeStages();
 			break;
 		default:
 			break;
@@ -73,7 +79,6 @@ void StageManager::update(){
 			stageThree->update();
 			break;
 		case 3://finalStage
-			stageFour->update();
 			break;
 		default:
 			break;
@@ -92,7 +97,6 @@ void StageManager::resetStage(){
 			stageThree->reset();
 			break;
 		case 3://finalStage
-			stageThree->reset();
 			break;
 		default:
 			break;
@@ -111,13 +115,22 @@ bool StageManager::checkHit(int x, int y){
 			return stageThree->checkHit(x, y);
 			break;
 		case 3://finalStage
-			return stageFour->checkHit(x, y);
+			return false;
 			break;
 		default:
 			return false;
 			break;
 	}
 	return false;
+}
+
+ofxVec3f StageManager::target(){
+	switch (stage) {
+		case 0:		return stageOne->target();
+		case 1:		return stageTwo->target();
+		case 2:		return stageThree->target();
+		default:	return ofxVec3f();
+	}
 }
 
 void StageManager::createItem(){
@@ -132,7 +145,6 @@ void StageManager::createItem(){
 			stageThree->createItem();
 			break;
 		case 3://finalStage
-		//	stageFour->createItem();
 			break;
 		default:
 			break;
@@ -151,28 +163,9 @@ void StageManager::setCounter(int count){
 			stageThree->counter = count;
 			break;
 		case 3://finalStage
-			//stageFour->counter = count;
 			break;
 		default:
 			break;
 	}
 }
-	
-void StageManager::setStatusText(char status[255]){
-	switch (stage) {
-		case 0: //level 0
-			//stageOne->s = count;
-			break;
-		case 1://level 1
-			//stageTwo->counter = count;
-			break;
-		case 2://level 2
-			//stageThree->counter = count;
-			break;
-		case 3://finalStage
-			stageFour->setStatusText(status);
-			break;
-		default:
-			break;
-	}
-}
+

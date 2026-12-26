@@ -143,18 +143,8 @@ void Plane::setPosition(rotationType flag){
 	z = p.z;
 }
 
-void Plane::draw(){
-	ofSetColor(planeColor);
-	GLfloat vertices[] ={p.x, p.y, p.z, p.x+TAM_PLANE, p.y, p.z, p.x, p.y+TAM_PLANE, p.z, p.x+TAM_PLANE, p.y+TAM_PLANE, p.z};
-	glVertexPointer(3, GL_FLOAT, 0, vertices);
-	glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
-}
-
-void Plane::drawLine(Plane *plane){
-	ofSetColor(lineColor);
-	GLfloat vertices[] = {plane->x+TAM_PLANE/2, plane->y+TAM_PLANE/2, plane->z, p.x+TAM_PLANE/2, p.y+TAM_PLANE/2, p.z};
-	glVertexPointer(3, GL_FLOAT, 0, vertices);
-	glDrawArrays(GL_LINE_STRIP, 0, 2);
+ofxVec3f Plane::centre(){
+	return ofxVec3f(p.x+TAM_PLANE/2, p.y+TAM_PLANE/2, p.z);
 }
 
 void Plane::rotated(float speed, ofxVec3f rotation){

@@ -13,7 +13,6 @@
 #include "stageOne.h"
 #include "stageTwo.h"
 #include "stageThree.h"
-#include "stageFour.h"
 
 class StageManager {
 	private:
@@ -28,11 +27,10 @@ class StageManager {
 		
 		
 		//methods
+		void		freeStages();
 		
 	public:
 		//vars
-		StageFour	*stageFour;
-	
 		//constructor
 		StageManager();
 		
@@ -41,10 +39,10 @@ class StageManager {
 		void		update();
 		void		setStage(int level);
 		bool		checkHit(int x, int y);
+		ofxVec3f	target(); //the node to hit next
 		void		createItem();
 		void		resetStage();
 		void		setCounter(int count);
-		void		setStatusText(char status[255]);
 	
 };
 

@@ -12,28 +12,12 @@
 
 #include "ofMain.h"
 
-#define TEXT_INTRO_Y  50
-#define BEGIN_POS_X   135
-#define BEGIN_POS_Y   315
-#define BEGIN_WITH    50
-#define BEGIN_HEIGHT  50
-
-
 class InitMenu {
 	private:
-		//vars
-		ofTrueTypeFont 	tempesta;
-		ofTrueTypeFont 	title;
-		int textColor;
-		int buttonColor;
+		float	shownAt;
 	
 	public:	
-		//constructor
 		InitMenu();
-		
-		//methods
-		void draw(); //draw plane
-		void setTextColor(int color);
-		void setButtonColor(int color);
+		void draw();
 };
 #endif

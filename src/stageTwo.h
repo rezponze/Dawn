@@ -20,10 +20,6 @@ class StageTwo {
 		//vars
 		Circle		**circle;
 		
-		GLint		__viewport[4];
-		GLfloat		__modelview[16];
-		GLfloat		__projection[16];
-		GLfloat		winX, winY, winZ;
 		
 		float		speedOfRotation; // speed;
 		
@@ -51,7 +47,7 @@ class StageTwo {
 		void		createItem();
 		void		reset();
 		void		close();
-		CGPoint		GetOGLPos(float x, float y);
+		ofxVec3f	target(); //the node to hit next
 	
 };
 

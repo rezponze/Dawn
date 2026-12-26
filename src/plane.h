@@ -36,8 +36,7 @@ class Plane {
 		Plane(int posX, int posY, int posZ);
 		
 		//methods
-		void draw(); //draw plane
-		void drawLine(Plane *plane);
+		ofxVec3f	centre(); //middle of the node
 		void setPlaneColor(int color);
 		void setLineColor(int color);
 		void setPosition(int posX, int posY, int posZ);

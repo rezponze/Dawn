@@ -124,30 +124,8 @@ void Circle::setPosition(rotationType flag){
 	z = cir.z;
 }
 
-void Circle::draw(){
-	GLfloat vertices[720];
-	//GLfloat stroke[720];
-	
-	for (int i = 0; i < 720; i += 3) {
-		vertices[i] = cir.x+(cos(DEGREES_TO_RADIANS(i/2)) * 10);
-		vertices[i+1] = cir.y+(sin(DEGREES_TO_RADIANS(i/2)) * 10);
-		vertices[i+2] = cir.z;
-	}
-	
-	ofSetColor(lineColor);
-	ofSetColor(circleColor);
-	glVertexPointer(3, GL_FLOAT, 0, vertices);
-	glEnableClientState(GL_VERTEX_ARRAY);
-	glDrawArrays(GL_TRIANGLE_FAN, 0, 240);
-	
-
-}
-
-void Circle::drawLine(Circle *circle){
-	ofSetColor(lineColor);
-	GLfloat vertices[] = {circle->x, circle->y, circle->z, cir.x, cir.y, cir.z};
-	glVertexPointer(3, GL_FLOAT, 0, vertices);
-	glDrawArrays(GL_LINE_STRIP, 0, 2);
+ofxVec3f Circle::centre(){
+	return cir;
 }
 
 void Circle::rotated(float speed, ofxVec3f rotation){

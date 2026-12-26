@@ -8,98 +8,79 @@
  */
 
 #include "itemsMenu.h"
-#include "constant.h"
-
+#include "Fx.h"
+#include "Ui.h"
 
 ItemsMenu::ItemsMenu(){
 	counter = 0;
 	time = 0.00f;
 	globalcounter = 0;
+	level = 0;
 	countDownTimer = TIME_LIMIT;
 	countDown = false;
-	
-	textColor = 0x111111;;
-	resetColor = 0x323232;
-	barsColor = 0x464646;
-	
-	sprintf (titleString, "your existence has begun");
-	sprintf (howToPlayString, "expand your network and become an AI");	
-	sprintf (globalCounterString, "networks stablished: %i", globalcounter);
-	sprintf (counterString, "nodes reached in this layer: %i   time: %.2f", counter, time);
-	sprintf (resetString, "reset system");
-	sprintf (counterString, "TIME LEFT: %.2f", 0.00);
-	
-	tempesta.loadFont("pf_tempesta_seven.ttf", 6);
 }
 
 void ItemsMenu::draw(){
+	const int ink = 0xF4F1E0, accent = 0xFFDE00, red = 0xFF2A1F;
+	const float l = ui::left()+14, r = ui::right()-14, t = ui::top(), b = ui::bottom();
+	char text[MAX_STRING];
 	
-	//--------- GAME
-	ofSetColor(barsColor);
-	ofRect(0, 0, 320, 19);
-	ofRect(0, 20, 320, 19);
-	ofRect(0, 461, 320, 19);
+	ui::begin();
 	
+	//-------- Nodes in this layer
+	snprintf(text, sizeof text, "LAYER %d/3", level+1);
+	ui::text(text, l, t+20, ui::SMALL, ink, 0.55f);
+	snprintf(text, sizeof text, "%03d", counter);
+	ui::text(text, l, t+46, ui::LARGE, accent);
+	ui::text("/100 nodes", l+ui::textWidth(text, ui::LARGE)+4, t+46, ui::SMALL, ink, 0.55f);
 	
-	//-------- Title
-	ofSetColor(textColor);
-	tempesta.drawString(titleString, 10,10);
+	//-------- Time
+	ui::text("TIME", r, t+20, ui::SMALL, ink, 0.55f, ui::RIGHT);
+	snprintf(text, sizeof text, "%.2f", time);
+	ui::text(text, r, t+42, ui::MEDIUM, ink, 0.95f, ui::RIGHT);
 	
-	//-------- How to play
-	ofSetColor(textColor);
-	tempesta.drawString(howToPlayString, 10,470);
+	//-------- Progress, one tick per node
+	const float step = (r-l)/100;
+	for (int i = 0; i < 100; i++)
+		ui::fill({l+i*step, t+54, step*0.6f, 3}, i < counter ? accent : ink, i < counter ? 0.95f : 0.13f);
 	
-	//-------- Number of networks
-	ofSetColor(textColor);
-	tempesta.drawString(globalCounterString, (0.57*ofGetScreenWidth()), 10);
-	ofSetColor(textColor);
-	tempesta.drawString(counterString, 10, 30);
-	
-	//--------- RESET BUTTON
-	ofSetColor(resetColor);
-	ofRect(RESET_POS_X, RESET_POS_Y, RESET_WIDTH, RESET_HEIGHT);
-	ofSetColor(textColor);
-	tempesta.drawString(resetString, 240, 470);
-	
+	//-------- Count down
 	if(countDown){
-		ofSetColor(0xFF0000);
-		tempesta.drawString(counterDownString, (0.30*ofGetScreenWidth()), 50);
+		const bool hurry = countDownTimer < 10;
+		const float beat = hurry ? 0.65f+0.35f*sinf(fx::time()*12) : 1;
+		if (hurry) fx::danger(1-countDownTimer/10);
+		snprintf(text, sizeof text, "%.2f", countDownTimer);
+		ui::text(text, ofGetWidth()/2, t+84, ui::LARGE, hurry ? red : ink, beat, ui::CENTER);
+		const float w = 120*countDownTimer/TIME_LIMIT;
+		ui::fill({ofGetWidth()/2-60.0f, t+90, 120, 2}, ink, 0.13f);
+		ui::fill({ofGetWidth()/2-w/2, t+90, w, 2}, hurry ? red : accent, 1);
 	}
 	
+	//-------- Bottom
+	snprintf(text, sizeof text, "networks established: %d", globalcounter);
+	ui::text("expand your network and become an AI", l, b-26, ui::SMALL, ink, 0.45f);
+	ui::text(text, l, b-13, ui::SMALL, ink, 0.45f);
+	ui::button(ui::resetButton(), "RESET", ink, false);
+	
+	ui::end();
 }
 
-void ItemsMenu::setTextColor(int color){
-	textColor = color;
-}
-
-void ItemsMenu::setResetColor(int color){
-	resetColor = color;	
-}
-
-void ItemsMenu::setBarsColor(int color){
-	barsColor = color;	
+void ItemsMenu::setLevel(int newLevel){
+	level = newLevel;
 }
 
 void ItemsMenu::setCounter(int count){
 	counter = count;
-	sprintf (counterString, "nodes reached in this layer: %i   time: %.2f", counter, time);
-	
 }
 
 void ItemsMenu::setTime(float timer){
 	time = timer;
-	sprintf (counterString, "nodes reached in this layer: %i   time: %.2f", counter, time);
-	
 }
 
 void ItemsMenu::setCountDown(float timer){
 	countDownTimer = timer;
-	sprintf (counterDownString, "TIME LEFT: %.2f", countDownTimer);
-	
 }
 
 void ItemsMenu::setGlobalCounter(int count){
 	globalcounter = count;
-	sprintf (globalCounterString, "networks stablished: %i", globalcounter);
-	
 }

@@ -12,16 +12,12 @@
 
 #include "ofMain.h"
 #include "newlevel.h"
-#include "glu.h"
 #include "cube.h"
 
 class StageThree {
 
 	private:
 		
-		GLint		__viewport[4];
-		GLfloat		__modelview[16];
-		GLfloat		__projection[16];
 	
 		Cube		**cube;
 		
@@ -46,7 +42,7 @@ class StageThree {
 		void		reset();
 		void		close();
 		bool		checkHit(int x, int y);	
-		CGPoint		GetOGLPos(float x, float y);
+		ofxVec3f	target(); //the node to hit next
 
 		int			counter;
 		float		angle;

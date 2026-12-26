@@ -11,35 +11,19 @@
 #define _INTROSTAGE_H_
 
 #include "ofMain.h"
-#include "keyboardManager.h"
-#include "constant.h"
-
 
 class IntroStage {
 	private:
-		//vars
-		ofTrueTypeFont 	tempesta;
-		ofTrueTypeFont 	frabk;
-		int				textColor;
-		int				buttonColor;
 		int				stageLevel;
 		float			totalTime;
+		float			shownAt;
 		
 	public:
-		//vars
-		KeyboardManager *keyboard;
-		int				lineColor;
-		
-		//constructor
 		IntroStage();
 		
-		//methods
 		void			draw(); 
 		void			setLevel(int level);
 		void			setFinalTime(float time);
-		void			setTextColor(int color);
-		void			setButtonColor(int color);
 };
-
 
 #endif

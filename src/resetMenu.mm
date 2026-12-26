@@ -8,29 +8,18 @@
  */
 
 #include "resetMenu.h"
-
-ResetMenu::ResetMenu(){
-	textColor = COLOR_RESET_TEXT;
-	buttonColor = COLOR_RESET_BUTTON;
-	tempesta.loadFont("pf_tempesta_seven.ttf", 6);
-}
+#include "Ui.h"
 
 void ResetMenu::draw(){
-	//--------- CONFIRM RESET BUTTON		
-	ofSetColor(buttonColor);
-	ofRect(CONFIRMRESETBUTTON_X, CONFIRMRESETBUTTON_Y, CONFIRMRESETBUTTON_WIDTH, CONFIRMRESETBUTTON_HEIGHT);
-	ofRect(ABORTCONFIRMRESETBUTTON_X, ABORTCONFIRMRESETBUTTON_Y, ABORTCONFIRMRESETBUTTON_WIDTH, ABORTCONFIRMRESETBUTTON_HEIGHT);
-	//ofRect(PRINT_SCREEN_BUTTON_X, PRINT_SCREEN_BUTTON_Y, PRINT_SCREEN_BUTTON_WIDTH, PRINT_SCREEN_BUTTON_HEIGHT);
-	ofSetColor(textColor);
-	tempesta.drawString("RESET",CONFIRMRESETBUTTON_X+10,CONFIRMRESETBUTTON_Y+25);
-	tempesta.drawString("CONTINUE", ABORTCONFIRMRESETBUTTON_X+1, ABORTCONFIRMRESETBUTTON_Y+25);
-	//tempesta.drawString("SCREEN", PRINT_SCREEN_BUTTON_X+6, PRINT_SCREEN_BUTTON_Y+25);
-}
-
-void ResetMenu::setTextColor(int color){
-	textColor = color;
-}
-
-void ResetMenu::setButtonColor(int color){
-	buttonColor = color;
+	const int yellow = 0xFFDE00;
+	ui::begin();
+	ui::fill({ui::left(), ui::top(), ui::right()-ui::left(), ui::bottom()-ui::top()}, 0x050507, 0.72f);
+	const ui::Rect panel = {ofGetWidth()/2-124.0f, 180, 248, 120};
+	ui::fill(panel, 0x0A0A0C, 0.9f);
+	ui::frame(panel, yellow, 0.6f);
+	ui::text("RESET SYSTEM?", ofGetWidth()/2, 212, ui::MEDIUM, yellow, 1, ui::CENTER);
+	ui::text("The clock is still running", ofGetWidth()/2, 230, ui::SMALL, yellow, 0.6f, ui::CENTER);
+	ui::button(ui::confirmButton(), "RESET", yellow, false);
+	ui::button(ui::cancelButton(), "CONTINUE", yellow, true);
+	ui::end();
 }

@@ -1,11 +1,12 @@
 #include "testApp.h"
+#include "Fx.h"
+#include "Ui.h"
 
 
 //--------------------------------------------------------------
 void testApp::setup(){
 	//set stage
 	//ofSetFrameRate(35);
-	ofBackground(30, 30, 30);	
 	
 	//initialize vars
 	menuInicio		= new InitMenu();
@@ -23,8 +24,6 @@ void testApp::setup(){
 	globalcounter = 0;
 	zoomIn = 0.0f;
 	
-	//Allocate memory for printScreen
-	screen.allocate(ofGetWidth(), ofGetHeight(), GL_RGB);
 	
 	initVars();
 	
@@ -41,17 +40,15 @@ void testApp::update(){
 	/// FUNCION CAMBIO DE ESTADO
 	stageManager->update();
 	
-	if((!loaded) && (level==3) && (introStage->keyboard->okPressed)){
-		printf("OKPRESSEED\n");
-		stageManager->stageFour->startXMLFlag = true;
-		loaded = true;
-		introStage->keyboard->okPressed = false;
-	}
 	//control countdown
 	checkCountDownFinish();
 	
 	//update chronometer
 	menuItems->setTime(clockUp->time());
+	menuItems->setLevel(level);
+	
+	//the background glows with the music
+	fx::energy(soundSystem->level());
 }
 
 //--------------------------------------------------------------
@@ -66,14 +63,8 @@ void testApp::draw(){
 	}else
 	{
 		if(!checkChangeStage()){
-			//control reset option
-			checkResetPressed();
-			
-			//print Scene	
 			drawScene();
-			
-			//control printScreen
-			checkPrintScreen();	
+			checkResetPressed();
 		}
 	}
 
@@ -98,7 +89,7 @@ void testApp::resetLevel() {
 			menuItems->countDown = false;
 			soundSystem->setStage(level);
 			introStage->setFinalTime(clockUp->time());
-			//sendPoints();
+			resultStage = true; //RESTART button enabled
 			clockUp->reset();			
 		}
 				
@@ -121,94 +112,84 @@ void testApp::resetLevel() {
 //--------------CHECK HIT---------------------------------------
 
 void testApp::checkHit (int x, int y){
-	printf("Frame Rate %f\n",	ofGetFrameRate());
-		
 	//Initial menu
-	if ((menuScene)&&(checkBeginButton(x, y))){
-		checkHitMenuInicio();
+	if (menuScene){
+		if (checkBeginButton(x, y)) checkHitMenuInicio();
+		return;
+	}
 	
-	//Intro stage	
-	}else if((introStageFlag)&&(checkBeginButton(x, y))){
-		checkHitIntroStage();
+	//Intro stage
+	if (introStageFlag){
+		if (checkBeginButton(x, y)) checkHitIntroStage();
+		return;
+	}
 	
-	//Keyboard	
-	}else if (endStage) {
-		introStage->keyboard->checkHit(x, y);
-		if (introStage->keyboard->okPressed) {
-			//introStage->keyboard->okPressed = false;
-			stageManager->setStatusText(introStage->keyboard->responseText);
-			endStage = false;
-			introStageFlag = false;
-			resultStage = true;
+	//GameOver and final stage
+	if (gameOver || resultStage){
+		if (checkBeginButton(x, y)){
+			gameOver = false;
+			resultStage = false;
+			clockDown->reset();
+			clockUp->reset();
+			resetLevel();
+			soundSystem->set(RESET_CONFIRMED);
 		}
+		return;
 	}
 	
-	//GameOver
-	if(((gameOver) || (resultStage)) && (checkBeginButton(x, y))){
-		printf("IN CHECK GAMEOVER!!!\n");
-		gameOver = false;
-		resultStage = false;
-		clockDown->reset();
-		clockUp->reset();
-		resetLevel();
-		soundSystem->set(RESET_CONFIRMED);
-	}
-	
+	//diving into the next level
+	if (end) return;
 	
 	//Reset menu
 	if (resetPressed){
 		checkResetMenu(x, y);
-		
-	//Reset button
-	}else if (checkResetButton(x,y)){
-	    printf("ASKING FOR RESET RESET!!!\n");
+		return;
+	}
+	if (checkResetButton(x, y)){
 		resetPressed = true;
-		//clockUp->pause();
+		return;
 	}
 	
-	
-
-	
-	//Planes hit
-    //Limit planes
-    if(counter+1 == MAX_N_PTS){
-		end = true;
-		clockUp->pause();
-		clockDown->pause();
-	}else 
-		//Plane HIT
-		if (stageManager->checkHit(x, y)){
-			printf("--------------------------------------------------------------------------- HIT!\n");
-			
-			soundSystem->set(NORMAL_HIT);
-			
-			//check if init game
-			if (counter == 0) {
-				if (level == 0){clockUp->start();}
-				else{
-					if (level == 2) {
-						//clockDown->start();
-						//clockUp->cont();
-					}else{clockUp->cont();}
-				}
-			}
-			counter++;
-			globalcounter++;
-			menuItems->setCounter(counter);
-			menuItems->setGlobalCounter(globalcounter);
-			stageManager->setCounter(counter);
-			stageManager->createItem();
-			//createPlane();
-			 
-			 //  si counter es multiplo de 10
-			 if (int(counter)%10==0)
-				 soundSystem->set(SPECIAL_HIT);
-		 }
+	//Node HIT
+	ofxVec3f node = stageManager->target();
+	if (stageManager->checkHit(x, y)){
+		//check if init game
+		if (counter == 0) {
+			if (level == 0) clockUp->start();
+			else if (level != 2) clockUp->cont();
+		}
+		counter++;
+		globalcounter++;
+		menuItems->setCounter(counter);
+		menuItems->setGlobalCounter(globalcounter);
+		stageManager->setCounter(counter);
+		stageManager->createItem();
+		
+		//every 10 nodes the network mutates
+		bool special = counter%10 == 0;
+		soundSystem->set(NORMAL_HIT);
+		if (special) soundSystem->set(SPECIAL_HIT);
+		fx::burst(node, special);
+		
+		//layer complete
+		if (counter+1 == MAX_N_PTS){
+			end = true;
+			clockUp->pause();
+			clockDown->pause();
+		}
+	}
 }
 
 //--------------------------------------------------------------
 void testApp::keyPressed  (int key){
-	
+	//Return and space press the main button, Escape opens and closes the reset menu
+	bool playing = !(menuScene || introStageFlag || gameOver || resultStage || end);
+	if (key == '\r' || key == 3 || key == ' '){
+		ui::Rect button = ui::mainButton();
+		if (!playing && !end) checkHit(button.x+button.w/2, button.y+button.h/2);
+	}else if (key == 27 && playing){
+		resetPressed = !resetPressed;
+	}
 }
 //--------------------------------------------------------------
 void testApp::touchDown(float x, float y, int touchId, ofxMultiTouchCustomData *data){
@@ -246,9 +227,6 @@ void testApp::mousePressed(int x, int y, int button){
 
 //--------------------------------------------------------------
 void testApp::mouseReleased(int x, int y, int button){
-	if (level == 3) {
-		introStage->keyboard->keyReleassed();
-	}
 }
 //--------------------------------------------------------------
 void testApp::windowResized(int w, int h){
@@ -257,24 +235,10 @@ void testApp::windowResized(int w, int h){
 
 //--------------------------------------------------------------
 void testApp::checkResetMenu(int x, int y){
-	if ((x >= CONFIRMRESETBUTTON_X) && (x <= CONFIRMRESETBUTTON_X+CONFIRMRESETBUTTON_WIDTH) && 
-		(y >= CONFIRMRESETBUTTON_Y) && (y <= CONFIRMRESETBUTTON_HEIGHT+CONFIRMRESETBUTTON_Y)) {
-		printf("\nRESET CONFIRMED\n");
-		resetOption(RESET);
-		
-	}else if ((x >= ABORTCONFIRMRESETBUTTON_X) && (x <= ABORTCONFIRMRESETBUTTON_X+ABORTCONFIRMRESETBUTTON_WIDTH) && 
-			  (y >= ABORTCONFIRMRESETBUTTON_Y) && (y <= ABORTCONFIRMRESETBUTTON_Y+ABORTCONFIRMRESETBUTTON_HEIGHT)) {
-		printf("\nRESET ABORTED\n");
-		resetOption(CONTINUE);
-	}else if ((x >= PRINT_SCREEN_BUTTON_X) && (x <= PRINT_SCREEN_BUTTON_X+PRINT_SCREEN_BUTTON_WIDTH) && 
-			  (y >= PRINT_SCREEN_BUTTON_Y) && (y <= PRINT_SCREEN_BUTTON_Y+PRINT_SCREEN_BUTTON_HEIGHT)) {
-		printf("\nPRINT SCREEN\n");
-		resetOption(SCREEN);
-	}else {
-		resetOption(NON);
-	}
+	if (ui::confirmButton().contains(x, y))		resetOption(RESET);
+	else if (ui::cancelButton().contains(x, y))	resetOption(CONTINUE);
 }
-	
+
 //--------------------------------------------------------------
 void testApp::resetOption(resetMenuType option){
 	switch (option) {
@@ -288,10 +252,6 @@ void testApp::resetOption(resetMenuType option){
 		case CONTINUE:
 			resetPressed = false;
 			break;
-		case SCREEN:
-			//resetPressed = false;
-			//printScreen = true;
-			break;
 		default:
 			break;	
 	}
@@ -299,16 +259,12 @@ void testApp::resetOption(resetMenuType option){
 
 //--------------------------------------------------------------
 bool testApp::checkBeginButton(int x, int y){
-	if((x>=BEGIN_POS_X)&&(x<=BEGIN_POS_X+BEGIN_WITH)&&(y>=BEGIN_POS_Y)&&(y<=BEGIN_POS_Y+BEGIN_HEIGHT))
-		return true;
-	return false;
+	return ui::mainButton().contains(x, y);
 }
 
 //--------------------------------------------------------------
 bool testApp::checkResetButton(int x, int y){
-	if((x > RESET_POS_X) && (x < RESET_POS_X+RESET_WIDTH) && (y > RESET_POS_Y) && (y <RESET_POS_Y+RESET_HEIGHT))
-		return true;
-	return false;
+	return ui::resetButton().contains(x, y);
 }
 
 //--------------------------------------------------------------
@@ -317,13 +273,11 @@ void testApp::initVars(){
 	menuScene		= true;
 	resetPressed	= false;
 	end				= false;
-	printScreen		= false;
 	introStageFlag	= false;
 	alertMessage	= false;
 	endStage		= false;
 	gameOver		= false;
 	resultStage		= false;
-	loaded			= false;
 }
 
 //--------------------------------------------------------------
@@ -365,31 +319,25 @@ void testApp::checkCountDownFinish(){
 }
 
 //--------------------------------------------------------------
-void testApp::checkPrintScreen(){
-	if(printScreen){
-		screen.loadScreenData(0, 0, ofGetWidth(), ofGetHeight());
-		printScreen = false;
-		//screen.draw(-ofGetWidth()/2, -ofGetHeight()/2);
-	}
-}
-
 //--------------------------------------------------------------
 void testApp::drawScene(){
-	if(level != 3){menuItems->draw();}
-	//control final stage
+	float zoom = 0;
+	//dive through the network at the end of the level
 	if (end) {
-		zoomIn += 0.1f;
-		glTranslatef(WIDTH/2, HEIGHT/2, pow(zoomIn, 3)*(50));
-		//if((zoomIn += 40) > 500){
-		if((pow(zoomIn, 3)*50) > 5000){
-			//end = false;
+		zoomIn += 0.07f;
+		zoom = pow(zoomIn, 3)*50;
+		if(zoom > 900){
 			zoomIn = 0.0f;
-			//reset game
-			resetLevel();}
-	}else {
-		glTranslatef(WIDTH/2, HEIGHT/2, 0);
+			fx::flash(0.8f);
+			resetLevel();
+			return;
+		}
 	}
-	stageManager->draw();}
+	fx::beginStage(zoom);
+	stageManager->draw();
+	fx::endStage();
+	if(level != 3 && !end) menuItems->draw();
+}
 
 //--------------------------------------------------------------
 bool testApp::checkChangeStage(){
